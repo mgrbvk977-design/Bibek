@@ -1,0 +1,933 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>International Students Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+```
+
+:root {
+
+  --ink: #1a1412;
+
+  --cream: #f5f0e8;
+
+  --gold: #c9933a;
+
+  --rust: #b84c2e;
+
+  --sage: #5a7a5e;
+
+  --light: #faf7f2;
+
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+
+  font-family: 'DM Sans', sans-serif;
+
+  background: var(--light);
+
+  color: var(--ink);
+
+  overflow-x: hidden;
+
+}
+
+/* ─── HERO ─── */
+
+header {
+
+  position: relative;
+
+  min-height: 100vh;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  background: var(--ink);
+
+  overflow: hidden;
+
+}
+
+.globe-bg {
+
+  position: absolute;
+
+  inset: 0;
+
+  background:
+
+    radial-gradient(ellipse 80% 60% at 70% 50%, rgba(201,147,58,0.12) 0%, transparent 60%),
+
+    radial-gradient(ellipse 50% 80% at 20% 80%, rgba(90,122,94,0.10) 0%, transparent 50%);
+
+}
+
+.grid-lines {
+
+  position: absolute;
+
+  inset: 0;
+
+  background-image:
+
+    linear-gradient(rgba(201,147,58,0.07) 1px, transparent 1px),
+
+    linear-gradient(90deg, rgba(201,147,58,0.07) 1px, transparent 1px);
+
+  background-size: 60px 60px;
+
+}
+
+.hero-inner {
+
+  position: relative;
+
+  text-align: center;
+
+  padding: 2rem;
+
+  animation: fadeUp 1s ease both;
+
+}
+
+.hero-tag {
+
+  display: inline-block;
+
+  font-size: 0.72rem;
+
+  font-weight: 500;
+
+  letter-spacing: 0.25em;
+
+  text-transform: uppercase;
+
+  color: var(--gold);
+
+  border: 1px solid rgba(201,147,58,0.4);
+
+  padding: 0.4rem 1.2rem;
+
+  border-radius: 2px;
+
+  margin-bottom: 2rem;
+
+}
+
+h1 {
+
+  font-family: 'Playfair Display', serif;
+
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+
+  color: var(--cream);
+
+  line-height: 1.1;
+
+  margin-bottom: 1.5rem;
+
+}
+
+h1 em {
+
+  font-style: italic;
+
+  color: var(--gold);
+
+}
+
+.hero-sub {
+
+  font-size: 1.05rem;
+
+  color: rgba(245,240,232,0.6);
+
+  max-width: 520px;
+
+  margin: 0 auto 3rem;
+
+  line-height: 1.7;
+
+  font-weight: 300;
+
+}
+
+.hero-cta {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 0.6rem;
+
+  background: var(--gold);
+
+  color: var(--ink);
+
+  font-weight: 500;
+
+  font-size: 0.9rem;
+
+  letter-spacing: 0.05em;
+
+  padding: 0.85rem 2rem;
+
+  border: none;
+
+  cursor: pointer;
+
+  text-decoration: none;
+
+  transition: background 0.2s;
+
+}
+
+.hero-cta:hover { background: #e0a84a; }
+
+.scroll-hint {
+
+  position: absolute;
+
+  bottom: 2.5rem;
+
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 0.4rem;
+
+  color: rgba(245,240,232,0.35);
+
+  font-size: 0.72rem;
+
+  letter-spacing: 0.15em;
+
+  text-transform: uppercase;
+
+  animation: bounce 2s infinite;
+
+}
+
+.scroll-hint span { font-size: 1.2rem; }
+
+/* ─── STATS BAR ─── */
+
+.stats-bar {
+
+  background: var(--gold);
+
+  display: flex;
+
+  justify-content: center;
+
+  flex-wrap: wrap;
+
+  gap: 0;
+
+}
+
+.stat {
+
+  flex: 1;
+
+  min-width: 160px;
+
+  text-align: center;
+
+  padding: 1.8rem 1rem;
+
+  border-right: 1px solid rgba(26,20,18,0.15);
+
+}
+
+.stat:last-child { border-right: none; }
+
+.stat-num {
+
+  font-family: 'Playfair Display', serif;
+
+  font-size: 2rem;
+
+  font-weight: 700;
+
+  color: var(--ink);
+
+}
+
+.stat-label {
+
+  font-size: 0.75rem;
+
+  letter-spacing: 0.1em;
+
+  text-transform: uppercase;
+
+  color: rgba(26,20,18,0.65);
+
+  margin-top: 0.2rem;
+
+}
+
+/* ─── SECTIONS ─── */
+
+section { padding: 6rem 1.5rem; }
+
+.section-tag {
+
+  font-size: 0.7rem;
+
+  font-weight: 500;
+
+  letter-spacing: 0.25em;
+
+  text-transform: uppercase;
+
+  color: var(--rust);
+
+  margin-bottom: 0.8rem;
+
+}
+
+h2 {
+
+  font-family: 'Playfair Display', serif;
+
+  font-size: clamp(2rem, 4vw, 3rem);
+
+  line-height: 1.2;
+
+  margin-bottom: 1.2rem;
+
+}
+
+.section-lead {
+
+  font-size: 1rem;
+
+  line-height: 1.8;
+
+  color: rgba(26,20,18,0.65);
+
+  max-width: 560px;
+
+}
+
+.container { max-width: 1100px; margin: 0 auto; }
+
+/* ─── ABOUT SPLIT ─── */
+
+.about-grid {
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 5rem;
+
+  align-items: center;
+
+}
+
+@media(max-width: 700px) { .about-grid { grid-template-columns: 1fr; gap: 3rem; } }
+
+.about-img {
+
+  position: relative;
+
+}
+
+.about-img-main {
+
+  width: 100%;
+
+  aspect-ratio: 4/5;
+
+  background: linear-gradient(135deg, #2a2018 0%, #3d3020 100%);
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-size: 7rem;
+
+  border-radius: 4px;
+
+  box-shadow: 12px 12px 0 var(--gold);
+
+}
+
+.about-badge {
+
+  position: absolute;
+
+  bottom: -1.5rem;
+
+  right: -1.5rem;
+
+  background: var(--rust);
+
+  color: #fff;
+
+  padding: 1.2rem 1.5rem;
+
+  font-family: 'Playfair Display', serif;
+
+  font-size: 1.4rem;
+
+  line-height: 1.2;
+
+  box-shadow: 6px 6px 0 rgba(0,0,0,0.15);
+
+}
+
+.about-badge small { display: block; font-family: 'DM Sans', sans-serif; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.8; }
+
+/* ─── TOPICS GRID ─── */
+
+#topics { background: var(--cream); }
+
+.topics-header { text-align: center; margin-bottom: 3.5rem; }
+
+.topics-header .section-lead { margin: 0 auto; }
+
+.cards {
+
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+
+  gap: 1.5rem;
+
+}
+
+.card {
+
+  background: #fff;
+
+  border: 1px solid rgba(26,20,18,0.08);
+
+  padding: 2rem;
+
+  border-radius: 2px;
+
+  cursor: pointer;
+
+  transition: transform 0.25s, box-shadow 0.25s;
+
+  position: relative;
+
+  overflow: hidden;
+
+}
+
+.card::before {
+
+  content: '';
+
+  position: absolute;
+
+  top: 0; left: 0;
+
+  width: 3px; height: 0;
+
+  background: var(--gold);
+
+  transition: height 0.3s;
+
+}
+
+.card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+
+.card:hover::before { height: 100%; }
+
+.card-icon { font-size: 2rem; margin-bottom: 1rem; }
+
+.card h3 {
+
+  font-family: 'Playfair Display', serif;
+
+  font-size: 1.2rem;
+
+  margin-bottom: 0.6rem;
+
+}
+
+.card p {
+
+  font-size: 0.88rem;
+
+  line-height: 1.7;
+
+  color: rgba(26,20,18,0.6);
+
+}
+
+/* ─── TIPS ─── */
+
+.tips-list {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 1.5rem;
+
+  margin-top: 3rem;
+
+}
+
+.tip {
+
+  display: flex;
+
+  gap: 1.5rem;
+
+  align-items: flex-start;
+
+  padding: 1.5rem;
+
+  background: var(--cream);
+
+  border-left: 3px solid var(--sage);
+
+  transition: border-color 0.2s;
+
+}
+
+.tip:hover { border-color: var(--gold); }
+
+.tip-num {
+
+  font-family: 'Playfair Display', serif;
+
+  font-size: 2.5rem;
+
+  color: rgba(26,20,18,0.1);
+
+  line-height: 1;
+
+  flex-shrink: 0;
+
+}
+
+.tip-body h4 {
+
+  font-family: 'Playfair Display', serif;
+
+  font-size: 1.1rem;
+
+  margin-bottom: 0.4rem;
+
+}
+
+.tip-body p {
+
+  font-size: 0.88rem;
+
+  line-height: 1.7;
+
+  color: rgba(26,20,18,0.6);
+
+}
+
+/* ─── FAQ ─── */
+
+#faq { background: var(--ink); }
+
+#faq h2, #faq .section-tag { color: var(--cream); }
+
+#faq .section-lead { color: rgba(245,240,232,0.5); }
+
+.faq-list { margin-top: 3rem; display: flex; flex-direction: column; gap: 1px; }
+
+.faq-item {
+
+  border-bottom: 1px solid rgba(245,240,232,0.08);
+
+}
+
+.faq-q {
+
+  width: 100%;
+
+  background: none;
+
+  border: none;
+
+  color: var(--cream);
+
+  font-family: 'DM Sans', sans-serif;
+
+  font-size: 1rem;
+
+  font-weight: 500;
+
+  text-align: left;
+
+  padding: 1.4rem 0;
+
+  cursor: pointer;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  gap: 1rem;
+
+}
+
+.faq-q .icon {
+
+  flex-shrink: 0;
+
+  width: 24px; height: 24px;
+
+  border: 1px solid rgba(245,240,232,0.2);
+
+  border-radius: 50%;
+
+  display: flex; align-items: center; justify-content: center;
+
+  font-size: 0.85rem;
+
+  transition: transform 0.3s, background 0.2s;
+
+}
+
+.faq-item.open .faq-q .icon { transform: rotate(45deg); background: var(--gold); border-color: var(--gold); color: var(--ink); }
+
+.faq-a {
+
+  max-height: 0;
+
+  overflow: hidden;
+
+  transition: max-height 0.4s ease, padding 0.3s;
+
+  font-size: 0.9rem;
+
+  line-height: 1.8;
+
+  color: rgba(245,240,232,0.55);
+
+}
+
+.faq-item.open .faq-a { max-height: 200px; padding-bottom: 1.4rem; }
+
+/* ─── FOOTER ─── */
+
+footer {
+
+  background: #0f0c0a;
+
+  color: rgba(245,240,232,0.35);
+
+  text-align: center;
+
+  padding: 2.5rem 1.5rem;
+
+  font-size: 0.82rem;
+
+  letter-spacing: 0.05em;
+
+}
+
+footer span { color: var(--gold); }
+
+/* ─── ANIMATIONS ─── */
+
+@keyframes fadeUp {
+
+  from { opacity: 0; transform: translateY(30px); }
+
+  to   { opacity: 1; transform: translateY(0); }
+
+}
+
+@keyframes bounce {
+
+  0%,100% { transform: translateX(-50%) translateY(0); }
+
+  50%      { transform: translateX(-50%) translateY(8px); }
+
+}
+
+.reveal {
+
+  opacity: 0;
+
+  transform: translateY(24px);
+
+  transition: opacity 0.7s ease, transform 0.7s ease;
+
+}
+
+.reveal.visible { opacity: 1; transform: none; }
+
+```
+</style>
+</head>
+<body>
+<!-- HERO -->
+<header>
+<div class="globe-bg"></div>
+<div class="grid-lines"></div>
+<div class="hero-inner">
+<div class="hero-tag">Your Global Journey Starts Here</div>
+<h1>Life as an<br/><em>International Student</em></h1>
+<p class="hero-sub">
+
+      Everything you need to know about studying abroad ? from visas and finances
+
+      to culture, community, and building a life far from home.
+</p>
+<a href="#topics" class="hero-cta">Explore Topics ↓</a>
+</div>
+<div class="scroll-hint"><span>↓</span> scroll</div>
+</header>
+<!-- STATS BAR -->
+<div class="stats-bar">
+<div class="stat"><div class="stat-num">6.4M+</div><div class="stat-label">Students Studying Abroad</div></div>
+<div class="stat"><div class="stat-num">195</div><div class="stat-label">Countries Represented</div></div>
+<div class="stat"><div class="stat-num">Top 3</div><div class="stat-label">Destinations: USA, UK, Canada</div></div>
+<div class="stat"><div class="stat-num">85%</div><div class="stat-label">Report Life-Changing Experience</div></div>
+</div>
+<!-- ABOUT -->
+<section id="about">
+<div class="container">
+<div class="about-grid">
+<div class="about-img reveal">
+<div class="about-img-main">??</div>
+<div class="about-badge">
+<small>A global</small>
+
+          experience
+</div>
+</div>
+<div class="reveal">
+<div class="section-tag">Who is an International Student?</div>
+<h2>Crossing Borders<br/>for Knowledge</h2>
+<p class="section-lead">
+
+          An international student is someone who travels to a foreign country to pursue
+
+          higher education. They leave behind their home, language, and culture to seek
+
+          better opportunities, world-class education, and a broader perspective on life.
+</p>
+<br/>
+<p class="section-lead">
+
+          These students face unique challenges ? adapting to new education systems,
+
+          managing finances in a foreign currency, navigating visa regulations, and
+
+          overcoming homesickness ? all while striving for academic excellence.
+</p>
+</div>
+</div>
+</div>
+</section>
+<!-- TOPICS -->
+<section id="topics">
+<div class="container">
+<div class="topics-header reveal">
+<div class="section-tag">Key Areas to Know</div>
+<h2>What Every International<br/>Student Should Understand</h2>
+<p class="section-lead">From the moment you apply to the day you graduate ? here are the core topics that shape every international student's journey.</p>
+</div>
+<div class="cards">
+<div class="card reveal">
+<div class="card-icon">??</div>
+<h3>Visa & Immigration</h3>
+<p>Understanding student visas (F-1, Tier 4, Study Permit), how to apply, renewal requirements, and what happens after graduation with OPT/PGWP.</p>
+</div>
+<div class="card reveal">
+<div class="card-icon">??</div>
+<h3>Finances & Tuition</h3>
+<p>Tuition fees for international students are often higher. Learn about scholarships, assistantships, part-time work limits, and managing a foreign currency budget.</p>
+</div>
+<div class="card reveal">
+<div class="card-icon">??</div>
+<h3>Housing & Accommodation</h3>
+<p>Options include on-campus dorms, private apartments, and homestays. Knowing your rights as a tenant and how to find safe, affordable housing is essential.</p>
+</div>
+<div class="card reveal">
+<div class="card-icon">??</div>
+<h3>Academic Life</h3>
+<p>Adapting to different teaching styles, grading systems, academic integrity rules, and building relationships with professors and classmates.</p>
+</div>
+<div class="card reveal">
+<div class="card-icon">??</div>
+<h3>Health & Insurance</h3>
+<p>Most universities require health insurance. Understand how to access mental health services, medical care, and how your coverage works in a new country.</p>
+</div>
+<div class="card reveal">
+<div class="card-icon">??</div>
+<h3>Culture & Community</h3>
+<p>Joining cultural clubs, celebrating diversity, dealing with culture shock, and building a support network of both local and fellow international students.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- TIPS -->
+<section id="tips">
+<div class="container">
+<div class="reveal">
+<div class="section-tag">Practical Advice</div>
+<h2>Survival Tips for<br/>International Students</h2>
+</div>
+<div class="tips-list">
+<div class="tip reveal">
+<div class="tip-num">01</div>
+<div class="tip-body">
+<h4>Prepare Your Documents Early</h4>
+<p>Visa applications, university transcripts, financial proof, and health records take time. Start gathering them months before your departure date.</p>
+</div>
+</div>
+<div class="tip reveal">
+<div class="tip-num">02</div>
+<div class="tip-body">
+<h4>Open a Local Bank Account</h4>
+<p>Avoid hefty international transaction fees by opening a student-friendly bank account as soon as you arrive. Many banks have special offers for students.</p>
+</div>
+</div>
+<div class="tip reveal">
+<div class="tip-num">03</div>
+<div class="tip-body">
+<h4>Connect with Your International Office</h4>
+<p>Every university has an International Student Office. They help with visa issues, orientation, support services, and can be your first point of contact in a crisis.</p>
+</div>
+</div>
+<div class="tip reveal">
+<div class="tip-num">04</div>
+<div class="tip-body">
+<h4>Don't Neglect Mental Health</h4>
+<p>Homesickness, academic pressure, and culture shock are real. Use campus counseling services, call home regularly, and build a local support system.</p>
+</div>
+</div>
+<div class="tip reveal">
+<div class="tip-num">05</div>
+<div class="tip-body">
+<h4>Understand Your Work Rights</h4>
+<p>Many countries allow international students to work part-time (e.g., 20 hours/week in the US and UK). Know the rules to avoid violating your visa conditions.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FAQ -->
+<section id="faq">
+<div class="container">
+<div class="reveal">
+<div class="section-tag">Common Questions</div>
+<h2>Frequently Asked Questions</h2>
+<p class="section-lead">Quick answers to what international students ask most.</p>
+</div>
+<div class="faq-list reveal">
+<div class="faq-item">
+<button class="faq-q">Can international students work while studying? <span class="icon">+</span></button>
+<div class="faq-a">Yes, but rules vary by country. In the US, F-1 students can work up to 20 hours/week on campus. In the UK and Canada, students can work up to 20 hours/week off campus during term time.</div>
+</div>
+<div class="faq-item">
+<button class="faq-q">What is the difference between a student visa and a study permit? <span class="icon">+</span></button>
+<div class="faq-a">The terminology differs by country. The US uses an F-1 visa, the UK uses a Student visa (formerly Tier 4), and Canada uses a Study Permit. All serve the same purpose ? authorizing you to study in that country.</div>
+</div>
+<div class="faq-item">
+<button class="faq-q">How do I deal with homesickness? <span class="icon">+</span></button>
+<div class="faq-a">Stay connected with family and friends back home through video calls. Join student clubs that celebrate your culture. Build new friendships and routines. Give yourself time ? most students adjust within the first semester.</div>
+</div>
+<div class="faq-item">
+<button class="faq-q">Are there scholarships specifically for international students? <span class="icon">+</span></button>
+<div class="faq-a">Yes! Many universities offer merit-based scholarships. Governments also provide funding (e.g., Fulbright, Chevening, Erasmus). Check your target university's financial aid page and your home country's government programs.</div>
+</div>
+<div class="faq-item">
+<button class="faq-q">Can I stay and work after graduation? <span class="icon">+</span></button>
+<div class="faq-a">Many countries allow post-study work visas. The US offers OPT (up to 3 years for STEM), the UK offers a Graduate Route (2 years), and Canada offers the PGWP (up to 3 years).</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FOOTER -->
+<footer>
+
+  Built with ?? for <span>International Students</span> worldwide ・ Information is general and may vary by country and university.
+</footer>
+<script>
+
+  // ── Scroll reveal ──
+
+  const reveals = document.querySelectorAll('.reveal');
+
+  const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach((e, i) => {
+
+      if (e.isIntersecting) {
+
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+
+        observer.unobserve(e.target);
+
+      }
+
+    });
+
+  }, { threshold: 0.12 });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // ── FAQ accordion ──
+
+  document.querySelectorAll('.faq-q').forEach(btn => {
+
+    btn.addEventListener('click', () => {
+
+      const item = btn.parentElement;
+
+      const isOpen = item.classList.contains('open');
+
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+
+      if (!isOpen) item.classList.add('open');
+
+    });
+
+  });
+
+  // ── Smooth scroll for CTA ──
+
+  document.querySelector('.hero-cta').addEventListener('click', e => {
+
+    e.preventDefault();
+
+    document.querySelector('#topics').scrollIntoView({ behavior: 'smooth' });
+
+  });
+</script>
+</body>
+</html>
+ 
